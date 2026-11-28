@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login — City Hospital</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #1A7A8A; --teal-dark: #0D4F5C;
+  --navy: #1A2332; --white: #F8FAFB;
+  --gray: #8A95A3; --light: #EEF2F5;
+  --coral: #E8614A; --error: #E8614A;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'DM Sans', sans-serif; display: flex; min-height: 100vh; background: var(--white); }
+
+/* LEFT PANEL */
+.left {
+  width: 42%; background: linear-gradient(150deg, var(--teal-dark) 0%, var(--teal) 100%);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 3rem; color: white; position: relative; overflow: hidden;
+}
+.left::before {
+  content: ''; position: absolute; top: -80px; right: -80px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+.left::after {
+  content: ''; position: absolute; bottom: -60px; left: -60px;
+  width: 250px; height: 250px; border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.left-logo { display: flex; align-items: center; gap: 12px; }
+.logo-box {
+  width: 42px; height: 42px; background: rgba(255,255,255,0.15);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+}
+.logo-box svg { width: 22px; height: 22px; fill: white; }
+.logo-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; }
+.left-center { position: relative; z-index: 1; }
+.cross-icon { font-size: 4rem; margin-bottom: 1.5rem; opacity: 0.9; }
+.left-title { font-family: 'Playfair Display', serif; font-size: 2rem; line-height: 1.2; margin-bottom: 1rem; }
+.left-sub { opacity: 0.8; line-height: 1.7; font-size: 0.95rem; }
+.left-stats { display: flex; gap: 2rem; position: relative; z-index: 1; }
+.ls { text-align: center; }
+.ls-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: #FFD166; display: block; }
+.ls-label { font-size: 0.78rem; opacity: 0.75; }
+
+/* RIGHT PANEL */
+.right {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 2rem;
+}
+.form-card { width: 100%; max-width: 400px; }
+.form-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 2.5rem; justify-content: flex-end; }
+.form-logo span { font-size: 0.82rem; color: var(--gray); }
+.form-card h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--navy); margin-bottom: 0.3rem; }
+.form-card .sub { color: var(--gray); font-size: 0.9rem; margin-bottom: 2rem; }
+.form-group { margin-bottom: 1.2rem; }
+.form-group label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--navy); margin-bottom: 0.5rem; }
+.input-wrap { position: relative; }
+.input-wrap svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; fill: var(--gray); pointer-events: none; }
+.form-group input {
+  width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem;
+  border: 1.5px solid var(--light); border-radius: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+  background: white; color: var(--navy); outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.form-group input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(26,122,138,0.12); }
+.eye-btn {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; padding: 4px;
+}
+.eye-btn svg { width: 18px; height: 18px; fill: var(--gray); }
+.form-footer { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+.remember { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.remember input { width: auto; padding: 0; accent-color: var(--teal); }
+.remember span { font-size: 0.88rem; color: var(--gray); }
+.forgot { font-size: 0.88rem; color: var(--teal); text-decoration: none; }
+.login-btn {
+  width: 100%; padding: 0.9rem;
+  background: var(--teal); color: white;
+  border: none; border-radius: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600;
+  cursor: pointer; transition: background .2s, transform .1s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.login-btn:hover { background: var(--teal-dark); transform: translateY(-1px); }
+.login-btn .spinner { display: none; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.4); border-top-color: white; border-radius: 50%; animation: spin .6s linear infinite; }
+.login-btn.loading .spinner { display: block; }
+.login-btn.loading .btn-text { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.error-msg {
+  background: #fef2f2; color: var(--error);
+  border: 1px solid #fecaca; border-radius: 8px;
+  padding: 0.7rem 1rem; font-size: 0.88rem;
+  margin-bottom: 1rem; display: none;
+}
+.error-msg.show { display: block; }
+.bottom-text { text-align: center; margin-top: 1.5rem; color: var(--gray); font-size: 0.85rem; }
+.bottom-text a { color: var(--teal); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- LEFT -->
+<div class="left">
+  <div class="left-logo">
+    <div class="logo-box">
+      <svg viewBox="0 0 24 24"><rect x="10" y="3" width="4" height="18" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/></svg>
+    </div>
+    <span class="logo-name">City Hospital</span>
+  </div>
+  <div class="left-center">
+    <div class="cross-icon">🏥</div>
+    <h2 class="left-title">Smart Healthcare Management</h2>
+    <p class="left-sub">Powered by AI & Automation. Manage appointments, doctors, and patient data — all from one dashboard.</p>
+  </div>
+  <div class="left-stats">
+    <div class="ls"><span class="ls-num">500+</span><span class="ls-label">Patients</span></div>
+    <div class="ls"><span class="ls-num">20+</span><span class="ls-label">Doctors</span></div>
+    <div class="ls"><span class="ls-num">24/7</span><span class="ls-label">Available</span></div>
+  </div>
+</div>
+
+<!-- RIGHT -->
+<div class="right">
+  <div class="form-card">
+    <div class="form-logo">
+      <span>City Hospital Portal v1.0</span>
+    </div>
+    <h2>Admin Login</h2>
+    <p class="sub">Hospital Staff Only</p>
+
+    <div class="error-msg" id="errorMsg">❌ Invalid username or password. Please try again.</div>
+
+    <div class="form-group">
+      <label>Username</label>
+      <div class="input-wrap">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v2h20v-2c0-3.3-6.7-5-10-5z"/></svg>
+        <input type="text" id="username" placeholder="Enter your username" autocomplete="username"/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <div class="input-wrap">
+        <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.8-2.2-5-5-5S7 3.2 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.7 1.4-3.1 3.1-3.1 1.7 0 3.1 1.4 3.1 3.1v2z"/></svg>
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password"/>
+        <button class="eye-btn" onclick="togglePass()" type="button">
+          <svg id="eyeIcon" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.7 7.6 1 12c1.7 4.4 6 7.5 11 7.5s9.3-3.1 11-7.5C21.3 7.6 17 4.5 12 4.5zM12 17c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5zm0-8c-1.7 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3-1.3-3-3-3z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-footer">
+      <label class="remember">
+        <input type="checkbox" id="remember"/>
+        <span>Remember me</span>
+      </label>
+      <a href="#" class="forgot">Forgot password?</a>
+    </div>
+
+    <button class="login-btn" id="loginBtn" onclick="handleLogin()">
+      <span class="btn-text">Login to Dashboard</span>
+      <div class="spinner"></div>
+    </button>
+
+    <p class="bottom-text">Having trouble? <a href="#">Contact IT Support</a></p>
+    <p class="bottom-text" style="margin-top:0.5rem">© 2026 City Hospital</p>
+  </div>
+</div>
+
+<script>
+function togglePass() {
+  const inp = document.getElementById('password');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function handleLogin() {
+  const u = document.getElementById('username').value.trim();
+  const p = document.getElementById('password').value.trim();
+  const btn = document.getElementById('loginBtn');
+  const err = document.getElementById('errorMsg');
+
+  err.classList.remove('show');
+  btn.classList.add('loading');
+
+  setTimeout(() => {
+    btn.classList.remove('loading');
+    if (u === 'admin' && p === 'admin123') {
+      window.location.href = 'dashboard.html';
+    } else {
+      err.classList.add('show');
+      document.getElementById('password').value = '';
+    }
+  }, 1200);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') handleLogin();
+});
+</script>
+</body>
+</html>
