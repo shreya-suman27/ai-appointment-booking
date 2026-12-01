@@ -1,4 +1,4 @@
-# In this repo some files are deleted so I have new repo of this project link - https://github.com/shreya-suman27/Healthcare-appointment-booking-bot
+# In this repo some files are deleted so I have created new repo of this project. link - https://github.com/shreya-suman27/Healthcare-appointment-booking-bot
 # Healthcare Appointment Booking Bot (Telegram + n8n)
 
 ## Overview
